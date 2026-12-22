@@ -1,77 +1,127 @@
-# MaternalCare Intelligence
+# Healthcare Data Analysis
 ### Maternal Healthcare Risk Factor Analysis & Insights Platform
 
-An interactive healthcare analytics platform designed to explore maternal health indicators, estimate risk categories using a machine learning model, generate alerts, and provide structured summaries for healthcare review.
+<p align="center">
+  <a href="https://healthcare-data-analysis-komal.streamlit.app/">
+    <img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Open in Streamlit"/>
+  </a>
+</p>
 
-> **Note:** This is an educational decision-support prototype, not a clinically validated medical system. Its predictions are not medical diagnoses.
+<p align="center">
+  An interactive healthcare analytics platform combining data analysis, machine learning, risk estimation, smart alerts, and reporting in one unified application.
+</p>
 
 ## 🚀 Live Demo
 
-**Coming soon** — deployment link will be added here.
+**[Open Healthcare Data Analysis – Live Application](https://healthcare-data-analysis-komal.streamlit.app/)**
 
 ## 📌 Project Overview
 
-MaternalCare Intelligence combines data analytics, machine learning, interactive visualizations, and record management in one Streamlit application.
+Healthcare Data Analysis is a maternal healthcare analytics platform developed using Python, Machine Learning, and Streamlit.
 
-The platform uses maternal health indicators to estimate risk categories and present relevant information in an easy-to-understand dashboard.
+The application analyzes maternal health indicators, estimates risk categories using a machine learning model, highlights selected health-related conditions through informational alerts, and generates structured summaries for healthcare review.
+
+The objective is to demonstrate how data analytics and machine learning can help organize healthcare-related information and present meaningful insights through an interactive dashboard.
 
 ## ✨ Key Features
 
-- **Dashboard:** Overview of maternal health data and risk categories.
-- **Risk Prediction:** Machine learning-based risk category estimation from user inputs.
-- **Smart Alerts:** Highlights selected health-indicator conditions for further review.
-- **Prediction History:** Stores and filters previous prediction records.
-- **Patient Records:** Supports adding and viewing additional records.
-- **Analytics & Reports:** Interactive charts, statistical summaries, and downloadable CSV reports.
-- **Patient Guidance:** Displays general, non-prescriptive information.
-- **Doctor Review Summary:** Generates a structured summary that can be reviewed by a healthcare professional.
+### 1. Dashboard
+- Overview of maternal health data.
+- Risk category distribution.
+- Interactive data visualizations.
+- Key analytical indicators.
 
-## 🛠️ Tech Stack
+### 2. Risk Prediction
+- Estimates maternal health risk categories using a Random Forest model.
+- Accepts health indicator inputs.
+- Displays prediction results and model score.
+- Shows feature importance.
+
+### 3. Smart Alerts
+- Highlights selected health-indicator conditions.
+- Displays risk-related informational alerts.
+- Provides recent flagged records for review.
+
+### 4. Prediction History
+- Stores previous prediction records in SQLite.
+- Supports filtering and reviewing historical predictions.
+- Allows CSV export.
+- Supports individual record deletion.
+
+### 5. Patient Records
+- Add and view additional records.
+- Maintains records separately from the original training dataset.
+
+### 6. Analytics & Reports
+- Descriptive statistical analysis.
+- Risk-wise indicator comparisons.
+- Correlation heatmap.
+- Feature importance visualization.
+- Downloadable CSV reports.
+
+### 7. Patient Guidance
+- Displays general, non-prescriptive information based on model output.
+- Includes important warning signs that require medical assessment.
+
+### 8. Doctor Review Summary
+- Generates a structured summary of entered health indicators.
+- Includes model output, model score, and selected statistical flags.
+- Supports CSV download for further review.
+
+## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Programming | Python |
+| Programming Language | Python |
 | Data Analysis | Pandas, NumPy |
-| Machine Learning | Scikit-learn, Random Forest |
+| Machine Learning | Scikit-learn |
+| Algorithm | Random Forest Classifier |
 | Visualization | Plotly |
-| Application | Streamlit |
+| Web Application | Streamlit |
 | Database | SQLite |
-| Model Storage | Joblib |
+| Model Serialization | Joblib |
+| Development Environment | VS Code |
 
 ## 📊 Dataset
 
-The project uses the **Maternal Health Risk Dataset** from the UCI Machine Learning Repository.
+**Maternal Health Risk Dataset – UCI Machine Learning Repository**
 
-Dataset features include:
-- Age
-- Systolic Blood Pressure
-- Diastolic Blood Pressure
-- Blood Sugar
-- Body Temperature
-- Heart Rate
-- Risk Level (target variable)
+Dataset source:
 
-Dataset source: [UCI Maternal Health Risk Dataset](https://archive.ics.uci.edu/dataset/863/maternal+health+risk)
+https://archive.ics.uci.edu/dataset/863/maternal+health+risk
 
-The dataset contains 1,013 records and represents a limited dataset collected from healthcare facilities in Bangladesh. Its results should not be assumed to generalize to all populations.
+The dataset contains 1,013 records and the following variables:
 
-## 🧠 Machine Learning
+| Feature | Description |
+|---|---|
+| Age | Maternal age |
+| SystolicBP | Systolic blood pressure |
+| DiastolicBP | Diastolic blood pressure |
+| BS | Blood sugar |
+| BodyTemp | Body temperature |
+| HeartRate | Heart rate |
+| RiskLevel | Target risk category |
 
-A Random Forest Classification model is used to estimate maternal health risk categories based on the available indicators.
+The dataset was collected from healthcare facilities in Bangladesh. Its coverage is limited and results may not generalize to other populations.
 
-The project includes:
-- Data preprocessing and cleaning
-- Exploratory data analysis
-- Model training and evaluation
-- Prediction generation
-- Feature importance visualization
+## 🧠 Machine Learning Workflow
 
-The model output is an estimate based on the training dataset and is not a clinically validated prediction.
+The project uses a Random Forest Classification model.
+
+Workflow:
+1. Data inspection and quality assessment.
+2. Data cleaning and preprocessing.
+3. Exploratory Data Analysis (EDA).
+4. SQL-based data analysis.
+5. Model training and evaluation.
+6. Risk category estimation.
+7. Feature importance analysis.
+8. Integration of the trained model into the Streamlit application.
 
 ## 📁 Project Structure
 
 ```text
-Healthcare_Analytics_Project/
+Healthcare-Data-Analysis/
 │
 ├── app/
 │   └── app.py
@@ -79,11 +129,13 @@ Healthcare_Analytics_Project/
 ├── data/
 │   ├── raw/
 │   └── processed/
+│       └── maternal_health_cleaned.csv
 │
 ├── models/
 │   └── maternal_risk_model.joblib
 │
 ├── notebooks/
+│
 ├── reports/
 │   ├── eda_charts/
 │   └── generated/
@@ -115,13 +167,13 @@ Healthcare_Analytics_Project/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/komalakhand/Healthcare-Data-Analysis.git
 ```
 
-### 2. Open the project directory
+### 2. Navigate to the project directory
 
 ```bash
-cd Healthcare_Analytics_Project
+cd Healthcare-Data-Analysis
 ```
 
 ### 3. Create a virtual environment
@@ -132,7 +184,7 @@ python -m venv venv
 
 ### 4. Activate the environment
 
-Windows:
+**Windows:**
 
 ```bash
 venv\Scripts\activate
@@ -152,16 +204,17 @@ streamlit run app/app.py
 
 ## 📸 Application Screenshots
 
-Screenshots of the dashboard, prediction page, smart alerts, and analytics will be added here.
+Screenshots of the dashboard, risk prediction, smart alerts, patient records, and analytics sections can be added here.
 
-## ⚠️ Important Limitations
+## ⚠️ Limitations & Disclaimer
 
 - This project is developed for educational and portfolio demonstration purposes.
-- The model is not clinically validated and must not be used for diagnosis or treatment decisions.
-- Predictions depend on the limited dataset and selected input features.
-- Alerts are informational indicators, not medical diagnoses.
-- Patient guidance is general information, not a substitute for professional medical advice.
-- Urgent symptoms require prompt medical assessment regardless of the model output.
+- The machine learning model is not clinically validated.
+- Predictions are estimates based on the available dataset and must not be treated as medical diagnoses.
+- Alerts are informational and are not a substitute for clinical assessment.
+- Patient guidance is general information and does not recommend medication or treatment.
+- The dataset has limited geographic and population coverage.
+- Urgent symptoms require prompt medical assessment regardless of model output.
 
 ## 👩‍💻 Author
 
@@ -169,10 +222,12 @@ Screenshots of the dashboard, prediction page, smart alerts, and analytics will 
 
 B.Tech – Computer Science and Engineering (Data Science)
 
-GitHub: [komalakhand](https://github.com/komalakhand)
+GitHub: https://github.com/komalakhand
 
-LinkedIn: [Komal Akhand](https://www.linkedin.com/in/komal-akhand-78305329a/)
+LinkedIn: https://www.linkedin.com/in/komal-akhand-78305329a/
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the repository.
+<p align="center">
+  Developed with Python, Machine Learning, SQL and Streamlit.
+</p>
