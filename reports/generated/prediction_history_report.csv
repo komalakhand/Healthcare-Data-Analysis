@@ -1,0 +1,2 @@
+id,created_at,age,systolicbp,diastolicbp,bs,bodytemp,heartrate,predicted_category,model_confidence,alert_count
+1,2026-12-22 15:40:28,25.0,120.0,80.0,6.0,98.6,76.0,Low Risk,60.91,1

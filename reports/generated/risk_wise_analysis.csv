@@ -1,0 +1,4 @@
+risklevel,age,systolicbp,diastolicbp,bs,bodytemp,heartrate
+High Risk,33.73,119.49,81.54,11.17,99.23,76.48
+Low Risk,27.32,105.44,72.73,7.2,98.36,72.76
+Mid Risk,28.54,112.41,74.89,7.89,98.86,73.9
