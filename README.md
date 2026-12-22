@@ -202,9 +202,6 @@ pip install -r requirements.txt
 streamlit run app/app.py
 ```
 
-## 📸 Application Screenshots
-
-Screenshots of the dashboard, risk prediction, smart alerts, patient records, and analytics sections can be added here.
 
 ## ⚠️ Limitations & Disclaimer
 
